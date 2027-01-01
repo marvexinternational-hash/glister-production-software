@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f8f6;
+  --surface: #ffffff;
+  --foreground: #142218;
+  --muted: #526358;
+  --border: #dce5de;
+  --primary: #15803d;
+  --primary-hover: #166534;
+  --primary-soft: #ecfdf3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Placing custom classes inside @layer components ensures Tailwind utilities
+   like pl-10, px-3, py-2, min-h-* ALWAYS override properly with zero overlap! */
+@layer components {
+  .form-input {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 0.5rem;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    padding: 0.55rem 0.75rem;
+    font-size: 16px; /* Prevents mobile browser auto-zoom on focus */
+    color: #142218;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  @media (min-width: 768px) {
+    .form-input {
+      min-height: 44px;
+      font-size: 0.9375rem;
+    }
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: #15803d;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+  }
+
+  .form-input:disabled {
+    background-color: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+
+  .form-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #25382b;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border-radius: 0.5rem;
+    background-color: #15803d;
+    padding: 0.5rem 1.125rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #166534;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border-radius: 0.5rem;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #1f2937;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #f8fafc;
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    border-radius: 0.5rem;
+    background-color: #dc2626;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .btn-danger:hover {
+    background-color: #b91c1c;
+  }
+
+  .card {
+    background-color: #ffffff;
+    border: 1px solid #dce5de;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(20, 34, 24, 0.04);
+  }
+}
+
+/* Smooth momentum scrolling for wide tables on phones */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Clean mobile bottom-bar safe padding */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
